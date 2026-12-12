@@ -34,7 +34,6 @@ async function loadHomeMenu() {
 
 loadHomeMenu().catch(console.warn);
 
-const list = document.createElement('ul');
 for (const tool of tools) {
   const entry = document.createElement('div');
   entry.className = 'menu-item';
@@ -42,10 +41,6 @@ for (const tool of tools) {
   if (tool === current) markCurrent(anchor);
   entry.append(anchor);
   menu.append(entry);
-
-  const item = document.createElement('li');
-  item.append(link(tool.name, anchor.href));
-  list.append(item);
 }
 
 async function showTool(tool) {
@@ -78,7 +73,4 @@ if (current) {
   });
 } else {
   markCurrent(menu.querySelector('.menu-category a'));
-  const note = document.createElement('p');
-  note.textContent = 'Try a file fingerprint, a compact-model glossary or a simulated rule check. Each demo includes a sample.';
-  content.append(note, list);
 }
