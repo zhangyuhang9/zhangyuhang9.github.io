@@ -1,25 +1,52 @@
+/* Match the cell spacing of jemdoc's #tlayout. */
 body {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  height: 100vh;
-  height: 100dvh;
-  padding: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px;
+  padding: 2px 2px 10px;
 }
 
-#layout-menu, #layout-content { overflow: auto; }
-#layout-menu .menu-category a { margin: 0; color: inherit; }
-#layout-content { display: flex; flex-direction: column; }
-#layout-content h1 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
-h1 a { font: 1rem Georgia, serif; }
-iframe { border: 0; width: 100%; flex: 1; min-height: 18rem; }
-main p { max-width: 44rem; }
-main li { line-height: 2; }
+/* Let Home determine the column width, even for longer tool names. */
+#layout-menu > .menu-item {
+  contain: inline-size;
+  padding-left: .5em;
+  text-indent: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#layout-menu > .menu-item a { margin-left: 0; }
+#layout-menu .menu-category a {
+  margin: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+#layout-content {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1px;
+}
+#layout-content:not([data-tool=""]) {
+  min-height: calc(100dvh - 13px);
+}
+h1 a {
+  float: right;
+  font: 1rem/1.65 Georgia, serif;
+}
+iframe {
+  border: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 18rem;
+}
 
 @media (max-width: 600px) {
-  body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; box-sizing: border-box; }
   #layout-menu, #home-menu { display: flex; align-items: center; }
-  #layout-menu { flex-wrap: wrap; padding: .5rem; gap: .5rem; }
+  #layout-menu { flex-wrap: wrap; padding: .5rem; gap: .5rem; min-width: 0; }
+  #layout-menu > .menu-item { contain: none; padding-left: .25em; }
   #home-menu { width: 100%; overflow-x: auto; }
   #layout-menu .menu-category { margin: 0; border: none; }
   #layout-menu a { margin-left: .25em; }
+  #layout-content[data-tool] { min-height: 0; overflow: auto; }
 }
