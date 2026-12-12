@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDS upload demo · Yuhang Zhang</title>
+<link rel="stylesheet" href="../jemdoc.css">
+<style>
+  main { max-width: 40rem; margin: 8vh auto; padding: 1rem; }
+  form { border-block: 1px solid #cad5df; padding: 1.5rem 0; margin: 1.5rem 0; }
+  input { display: block; max-width: 100%; margin-bottom: 1.2rem; }
+  button { background: #315e90; color: white; border: 1px solid #315e90; padding: .6rem 1rem; cursor: pointer; }
+  button + button { background: white; color: #315e90; }
+  button:disabled { opacity: .55; }
+  output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+</style>
+<main>
+  <a href="/">← Yuhang Zhang</a>
+  <h1>GDS upload demo</h1>
+  <p>Upload a non-sensitive test file (up to 2 MiB) or try a built-in sample.
+  The lab server calculates its size and SHA-256 checksum in memory.</p>
+  <form>
+    <input aria-label="Test file" type="file" required>
+    <button>Upload file</button>
+    <button type="button" id="sample">Try sample</button>
+  </form>
+  <output aria-live="polite"></output>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const result = document.querySelector('output');
+  const endpoint = 'https://families-assumes-realm-mrs.trycloudflare.com/inspect';
+
+  async function upload(file) {
+    if (!file.size || file.size > 2097152) {
+      result.textContent = 'Choose a nonempty file up to 2 MiB.';
+      return;
+    }
+    for (const control of form.elements) control.disabled = true;
+    result.textContent = 'Uploading…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', body: file, redirect: 'error', signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      result.textContent = [file.name, data.bytes + ' bytes', 'SHA-256', data.sha256].join('\n');
+    } catch {
+      result.textContent = 'Upload failed. The temporary lab connection may be offline. Please try again.';
+    } finally {
+      for (const control of form.elements) control.disabled = false;
+    }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    upload(form.querySelector('input').files[0]);
+  };
+  document.querySelector('#sample').onclick = () => upload(new File(['abc'], 'sample.txt'));
+</script>
+</html>
