@@ -6,7 +6,7 @@ const tools = [
 ];
 
 const menu = document.querySelector('#layout-menu');
-const content = document.querySelector('main');
+const content = document.querySelector('#layout-content');
 const current = tools.find(tool => tool.slug === content.dataset.tool);
 
 function link(label, href) {
