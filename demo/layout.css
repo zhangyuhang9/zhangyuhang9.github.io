@@ -7,11 +7,6 @@
   line-height: inherit;
 }
 
-h1 a {
-  float: right;
-  font: 1rem/1.65 Georgia, serif;
-}
-
 iframe {
   display: block;
   border: 0;

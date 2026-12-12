@@ -55,10 +55,6 @@ if (current) {
   frame.src = current.url;
   frame.referrerPolicy = 'no-referrer';
   frame.sandbox = 'allow-scripts allow-same-origin allow-forms allow-downloads';
-  const external = link('Open in new tab ↗', current.url);
-  external.target = '_blank';
-  external.rel = 'noopener noreferrer';
-  content.querySelector('h1').append(external);
   content.append(frame);
 } else {
   markCurrent(menu.querySelector('.menu-category a'));
