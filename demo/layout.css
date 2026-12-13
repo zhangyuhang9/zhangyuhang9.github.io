@@ -1,10 +1,17 @@
 #tlayout { width: 100%; }
 #layout-content { width: 100%; }
 
-#layout-menu .menu-category a {
+#layout-menu .menu-category a[href="/demo/"]:any-link {
   margin: 0;
-  color: inherit;
-  line-height: inherit;
+  color: #224b8d;
+  display: inline-block;
+  border-bottom: none;
+  line-height: 1.3;
+}
+
+#layout-menu .menu-category a:hover,
+#layout-menu .menu-category a:focus-visible {
+  text-decoration: underline;
 }
 
 iframe {
