@@ -36,14 +36,14 @@ loadHomeMenu().catch(console.warn);
 for (const tool of tools) {
   const entry = document.createElement('div');
   entry.className = 'menu-item';
-  const anchor = link(tool.name, '/demo/' + tool.slug + '/');
+  const anchor = link(tool.name, '/resources/' + tool.slug + '/');
   if (tool === current) markCurrent(anchor);
   entry.append(anchor);
   menu.append(entry);
 }
 
 async function showTool(tool) {
-  const response = await fetch('/demo/apps.json', { cache: 'no-store' });
+  const response = await fetch('/resources/apps.json', { cache: 'no-store' });
   if (!response.ok) throw Error('Unable to load app directory');
   const urls = await response.json();
   const url = urls[tool.slug];

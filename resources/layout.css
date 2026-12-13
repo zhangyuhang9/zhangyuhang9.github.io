@@ -1,7 +1,7 @@
 #tlayout { width: 100%; }
 #layout-content { width: 100%; }
 
-#layout-menu .menu-category a[href="/demo/"]:any-link {
+#layout-menu .menu-category a[href="/resources/"]:any-link {
   margin: 0;
   color: #224b8d;
   display: inline-block;

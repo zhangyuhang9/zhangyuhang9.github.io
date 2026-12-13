@@ -2,46 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Demo</title>
-  <link rel="stylesheet" href="/jemdoc.css">
-  <link rel="stylesheet" href="/demo/layout.css?v=5">
-  <script defer src="/demo/layout.js?v=8"></script>
+  <title>Resources</title>
+  <script>location.replace('/resources/' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/resources/"></noscript>
 </head>
 <body>
-  <table id="tlayout" role="presentation">
-  <tr valign="top">
-  <td id="layout-menu" role="navigation" aria-label="Site">
-    <div id="home-menu"><a href="/">Home</a></div>
-    <div class="menu-category"><a href="/demo/" aria-label="Demo – All software">Demo »</a></div>
-  </td>
-  <td id="layout-content" role="main" data-tool="">
-    <div id="toptitle"><h1>Demo</h1></div>
-    <h2>APEX</h2>
-    <p>APEX automates parameter extraction for transistor compact models. It uses a differential neural network to help find model parameters that reproduce a device’s electrical characteristics.</p>
-    <ul>
-      <li><p><a href="/demo/apex/">Try the file upload demo</a> to check a sample file’s size and SHA-256 checksum. The preview covers file transfer only.</p></li>
-    </ul>
-
-    <h2>NeuralCM-QA</h2>
-    <p>NeuralCM-QA automates quality assurance for MOSFET compact models built with machine learning. It checks the physical consistency of device behavior and tests whether simulations of circuits such as inverters and ring oscillators converge.</p>
-    <ul>
-      <li><p><a href="/demo/neuralcm-qa/">Explore the compact modeling glossary</a> by asking about threshold voltage, carrier mobility or leakage current.</p></li>
-    </ul>
-
-    <h2 id="rollmrc">RollMRC</h2>
-    <p>RollMRC illustrates how to review layout rule violations by grouping them into categories such as width, spacing and enclosure.</p>
-
-    <h2 id="tsar">TSAR</h2>
-    <p>TSAR is a command-line plugin for mixed-row-height floorplanning. Designers use it to specify where standard-cell rows of different heights fit within a chip’s core area.</p>
-
-    <h2 id="mesd">MESD</h2>
-    <p>The MOSFET Electrical Simulation Dataset (MESD) is a benchmark dataset of MOSFET I-V and C-V characteristics simulated using BSIM models from multiple foundries. It covers technology nodes from 3 to 350 nm under various bias voltages, temperatures, and device dimensions, enabling standardized evaluation and comparison of MOSFET models.</p>
-    <ul>
-      <li><p><a href="https://github.com/SJTU-YONGFU-RESEARCH-GRP/MESD-MOSFET-Electrical-Simulation-Dataset/tree/main">Explore the MESD dataset</a></p></li>
-    </ul>
-    <noscript>Enable JavaScript to load the demos.</noscript>
-  </td>
-  </tr>
-  </table>
+  <a href="/resources/">Continue to Resources</a>
 </body>
 </html>
