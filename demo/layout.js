@@ -2,7 +2,8 @@ const tools = [
   { slug: 'apex', name: 'APEX' },
   { slug: 'neuralcm-qa', name: 'NeuralCM-QA' },
   { slug: 'rollmrc', name: 'RollMRC' },
-  { slug: 'tsar', name: 'TSAR', href: '/demo/#tsar' }
+  { slug: 'tsar', name: 'TSAR', href: '/demo/#tsar' },
+  { slug: 'mesd', name: 'MESD', href: '/demo/#mesd' }
 ];
 
 const menu = document.querySelector('#layout-menu');
