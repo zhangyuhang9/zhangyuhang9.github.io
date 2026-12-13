@@ -1,9 +1,6 @@
 const tools = [
   { slug: 'apex', name: 'APEX' },
-  { slug: 'neuralcm-qa', name: 'NeuralCM-QA' },
-  { slug: 'rollmrc', name: 'RollMRC' },
-  { slug: 'tsar', name: 'TSAR', href: '/demo/#tsar' },
-  { slug: 'mesd', name: 'MESD', href: '/demo/#mesd' }
+  { slug: 'neuralcm-qa', name: 'NeuralCM-QA' }
 ];
 
 const menu = document.querySelector('#layout-menu');
@@ -39,7 +36,7 @@ loadHomeMenu().catch(console.warn);
 for (const tool of tools) {
   const entry = document.createElement('div');
   entry.className = 'menu-item';
-  const anchor = link(tool.name, tool.href || '/demo/' + tool.slug + '/');
+  const anchor = link(tool.name, '/demo/' + tool.slug + '/');
   if (tool === current) markCurrent(anchor);
   entry.append(anchor);
   menu.append(entry);
